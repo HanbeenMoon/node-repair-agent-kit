@@ -229,3 +229,7 @@ uv run pytest --log-disable=httpx -o log_cli=true
 `.nrklab/`에 남습니다. [M1 실행 기록](evidence/m1-regtest.txt) ·
 [M2 실행 기록](evidence/m2-regtest.txt) ·
 [M3 플러그인 경로 실행 기록](evidence/m3-plugin-route.txt) · [설계와 실제 동작의 차이](docs/DESIGN-NOTES.md)
+
+## 라이선스
+
+[MIT](LICENSE). 시연 화면의 `qr.js`는 [별도 고지](src/nrk/demo/web/THIRD_PARTY.md)를 따릅니다.

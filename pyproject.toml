@@ -3,6 +3,8 @@ name = "node-repair-kit"
 version = "0.1.0"
 description = "Local Bitcoin Core and LND regtest repair workflow"
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = ["httpx>=0.28,<1", "mcp>=1.20,<2", "cryptography>=41"]
 
 [project.scripts]
