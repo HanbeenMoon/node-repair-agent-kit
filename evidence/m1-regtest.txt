@@ -1,0 +1,58 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.12, pytest-9.2.0, pluggy-1.7.0 -- /work/node-repair-kit/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /work/node-repair-kit
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 26 items
+
+tests/test_regtest.py::test_repair_and_pay
+-------------------------------- live log setup --------------------------------
+2026-12-11T00:30:07+0900 core Bitcoin Core daemon version v32.1 bitcoind | lnd lnd version 0.21.8-beta commit=v0.21.8-beta
+2026-12-11T00:30:43+0900 funded channel active on disposable loopback regtest
+-------------------------------- live log call ---------------------------------
+2026-12-11T00:30:43+0900 네트워크 꺼짐 → 켜짐 (setnetworkactive true). 원래 상태로 끌 수 있습니다.
+2026-12-11T00:30:43+0900 Core read-only RPC refused write; dry run preserved fault; Core network restored
+2026-12-11T00:30:43+0900 known disconnected peer reconnected after backup
+2026-12-11T00:30:44+0900 case card redacted; LND denied three private reads and three writes
+2026-12-11T00:30:44+0900 합의 조건: 지정 채널이 양쪽에서 활성이고 동기화되면 1000사토시를 지급합니다.
+2026-12-11T00:30:44+0900 삯이 잠겼습니다. 노드 상태를 확인합니다.
+2026-12-11T00:30:44+0900 helper could not settle the accepted invoice with the hash alone
+2026-12-11T00:30:45+0900 조건을 확인해 삯을 지급했습니다.
+2026-12-11T00:30:45+0900 LND rejected the revoked grant
+2026-12-11T00:30:47+0900 LND rejected the expired grant
+2026-12-11T00:30:49+0900 합의 조건: 지정 채널이 양쪽에서 활성이고 동기화되면 1000사토시를 지급합니다.
+2026-12-11T00:30:49+0900 삯이 잠겼습니다. 노드 상태를 확인합니다.
+2026-12-11T00:30:49+0900 helper could not settle the accepted invoice with the hash alone
+2026-12-11T00:30:53+0900 조건이 충족되지 않아 잠긴 삯을 취소했습니다.
+PASSED                                                                   [  3%]
+------------------------------ live log teardown -------------------------------
+2026-12-11T00:30:53+0900 owned processes stopped (3)
+
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[abandonchannel] PASSED [  7%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[bakemacaroon] PASSED [ 11%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[closeallchannels] PASSED [ 15%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[closechannel] PASSED [ 19%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[deletemacaroonid] PASSED [ 23%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[force_close] PASSED [ 26%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[macaroon_admin] PASSED [ 30%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[payinvoice] PASSED [ 34%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[payout_address_change] PASSED [ 38%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[restore_backup] PASSED [ 42%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[restore_channel_backups] PASSED [ 46%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[restorechanbackup] PASSED [ 50%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[seed_export] PASSED [ 53%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[sendcoins] PASSED [ 57%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[sendmany] PASSED [ 61%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[wallet_send] PASSED [ 65%]
+tests/test_repair.py::test_unknown_commands_fail_closed[shell] PASSED    [ 69%]
+tests/test_repair.py::test_unknown_commands_fail_closed[reconnect_peer --force] PASSED [ 73%]
+tests/test_repair.py::test_unknown_commands_fail_closed[/v1/peers] PASSED [ 76%]
+tests/test_repair.py::test_proposal_is_bound_to_card_and_has_no_user_supplied_command_arguments PASSED [ 80%]
+tests/test_repair.py::test_log_projection_keeps_only_known_labels PASSED [ 84%]
+tests/test_repair.py::test_lnd_endpoint_is_loopback_https[https://mainnet.invalid:8080] PASSED [ 88%]
+tests/test_repair.py::test_lnd_endpoint_is_loopback_https[https://127.0.0.1:8080/v1] PASSED [ 92%]
+tests/test_repair.py::test_lnd_endpoint_is_loopback_https[http://user:password@127.0.0.1:8080] PASSED [ 96%]
+tests/test_repair.py::test_peer_arguments_and_terms_are_constrained PASSED [100%]
+
+============================= 26 passed in 44.68s ==============================

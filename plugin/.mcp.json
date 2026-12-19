@@ -1,0 +1,1 @@
+{"mcpServers":{"nrk":{"command":"nrk-mcp","args":[],"env":{"NRK_CONFIG":"${NRK_CONFIG}"}}}}

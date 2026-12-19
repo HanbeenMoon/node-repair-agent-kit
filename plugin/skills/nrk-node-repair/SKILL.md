@@ -1,0 +1,1 @@
+../../../src/nrk/agent-skill.md

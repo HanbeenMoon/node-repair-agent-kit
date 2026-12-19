@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <title>노드 수리소 · 라이트닝</title>
+  <link rel="stylesheet" href="../style.css" />
+  <header class="bar">
+    <b class="brand"
+      ><svg viewBox="0 0 36 36" aria-hidden="true">
+        <path d="M2 18 12 4h11l-8 11h8L10 33l4-12H2zm21 14 7-11h5L25 32z" /></svg
+      >노드 수리소</b
+    >
+    <span class="badge test">시험용 노드 · regtest</span>
+    <span class="badge sim" id="sim">simulated</span>
+    <label hidden id="picker"
+      >진단 도구
+      <select id="engine"></select
+    ></label>
+  </header>
+  <div id="error" role="alert" hidden></div>
+  <main>
+    <div class="work">
+      <div id="flow" aria-live="polite">가게 상태를 확인하고 있습니다…</div>
+      <div id="plugin"></div>
+    </div>
+    <aside id="live" aria-label="노드 실측값" hidden></aside>
+  </main>
+  <script type="module" src="./mock.js"></script>
+</html>

@@ -1,0 +1,27 @@
+[project]
+name = "node-repair-kit"
+version = "0.1.0"
+description = "Local Bitcoin Core and LND regtest repair workflow"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.28,<1", "mcp>=1.20,<2", "cryptography>=41"]
+
+[project.scripts]
+nrk = "nrk.cli:main"
+nrk-mcp = "nrk.server:main"
+nrk-executor = "nrk.executor:main"
+nrk-control = "nrk.executor:control_main"
+nrk-demo = "nrk.demo:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nrk"]
+
+[tool.pytest.ini_options]
+markers = ["e2e: runs disposable bitcoind and LND processes"]
+log_cli_level = "INFO"

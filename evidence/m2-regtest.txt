@@ -1,0 +1,144 @@
+M2 review follow-up · Linux (WSL2) · 2026-12-11 (KST)
+Both runs used disposable loopback regtest nodes. Each run wrote a separate log.
+NRK_TEST_CROSS_UID=1 enabled a credential read check after dropping to a separate UID.
+The hold cancellation test retains the journal key in the test process and uses local
+receiver credentials. The mainnet installer permission set was exercised on regtest.
+
+Full suite · started 2026-12-11 00:55:50 +0900
+NRK_TEST_CROSS_UID=1 uv run --locked pytest -q --log-disable=httpx -o log_cli=true
+
+tests/test_m2.py::test_case_proposal_and_approval_are_bound PASSED       [  2%]
+tests/test_m2.py::test_invalid_approval_body_does_not_delay_revoke[slow] PASSED [  5%]
+tests/test_m2.py::test_invalid_approval_body_does_not_delay_revoke[oversized] PASSED [  8%]
+tests/test_m2.py::test_approval_body_deadline_is_total PASSED            [ 11%]
+tests/test_m2.py::test_pseudonyms_are_stable_only_within_case PASSED     [ 13%]
+tests/test_m2.py::test_mainnet_and_unlisted_owner_routes_refuse_before_credentials PASSED [ 16%]
+tests/test_m2.py::test_playbooks_distinguish_peer_and_pending_faults PASSED [ 19%]
+tests/test_m2.py::test_mcp_stdio_exposes_only_read_and_proposal_tools PASSED [ 22%]
+tests/test_regtest.py::test_repair_and_pay
+-------------------------------- live log setup --------------------------------
+INFO     nrk.e2e:test_regtest.py:61 core Bitcoin Core daemon version v32.1 bitcoind | lnd lnd version 0.21.8-beta commit=v0.21.8-beta
+INFO     nrk.e2e:test_regtest.py:173 funded channel active on disposable loopback regtest
+-------------------------------- live log call ---------------------------------
+INFO     nrk.e2e:repair.py:206 네트워크 꺼짐 → 켜짐 (setnetworkactive true). 원래 상태로 끌 수 있습니다.
+INFO     nrk.e2e:test_regtest.py:223 Core read-only RPC refused write; dry run preserved fault; Core network restored
+INFO     nrk.e2e:test_regtest.py:234 known disconnected peer reconnected after backup
+INFO     nrk.e2e:test_regtest.py:280 case card redacted; LND denied three private reads and three writes
+INFO     nrk.e2e:test_regtest.py:203 합의 조건: 지정 채널이 양쪽에서 활성이고 동기화되면 1000사토시를 지급합니다.
+INFO     nrk.e2e:test_regtest.py:203 삯이 잠겼습니다. 노드 상태를 확인합니다.
+INFO     nrk.e2e:test_regtest.py:212 helper could not settle the accepted invoice with the hash alone
+INFO     nrk.e2e:test_regtest.py:203 조건을 확인해 삯을 지급했습니다.
+INFO     nrk.e2e:test_regtest.py:289 LND rejected the revoked grant
+INFO     nrk.e2e:test_regtest.py:307 LND rejected the expired grant
+INFO     nrk.e2e:test_regtest.py:203 합의 조건: 지정 채널이 양쪽에서 활성이고 동기화되면 1000사토시를 지급합니다.
+INFO     nrk.e2e:test_regtest.py:203 삯이 잠겼습니다. 노드 상태를 확인합니다.
+INFO     nrk.e2e:test_regtest.py:212 helper could not settle the accepted invoice with the hash alone
+INFO     nrk.e2e:test_regtest.py:203 조건이 충족되지 않아 잠긴 삯을 취소했습니다.
+PASSED                                                                   [ 25%]
+------------------------------ live log teardown -------------------------------
+INFO     nrk.e2e:test_regtest.py:185 owned processes stopped (3)
+
+tests/test_regtest.py::test_executor_gateway_processes
+-------------------------------- live log setup --------------------------------
+INFO     nrk.e2e:test_regtest.py:61 core Bitcoin Core daemon version v32.1 bitcoind | lnd lnd version 0.21.8-beta commit=v0.21.8-beta
+INFO     nrk.e2e:test_regtest.py:173 funded channel active on disposable loopback regtest
+-------------------------------- live log call ---------------------------------
+INFO     nrk.e2e:test_regtest.py:371 stock LND admin and group/other-readable executor credentials rejected
+INFO     nrk.e2e:test_regtest.py:394 separate non-privileged UID denied both executor credentials
+INFO     nrk.e2e:test_regtest.py:520 gateway redaction, private approval, reconnect, Core whitelist and revocation verified
+PASSED                                                                   [ 27%]
+------------------------------ live log teardown -------------------------------
+INFO     nrk.e2e:test_regtest.py:185 owned processes stopped (3)
+
+tests/test_regtest.py::test_signed_hold_local_receiver_cancellation_after_payer_exit
+-------------------------------- live log setup --------------------------------
+INFO     nrk.e2e:test_regtest.py:61 core Bitcoin Core daemon version v32.1 bitcoind | lnd lnd version 0.21.8-beta commit=v0.21.8-beta
+INFO     nrk.e2e:test_regtest.py:173 funded channel active on disposable loopback regtest
+-------------------------------- live log call ---------------------------------
+INFO     nrk.e2e:test_regtest.py:580 dual-signed terms verified; local receiver canceled after payer exit using the retained test journal key
+PASSED                                                                   [ 30%]
+------------------------------ live log teardown -------------------------------
+INFO     nrk.e2e:test_regtest.py:185 owned processes stopped (3)
+
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[abandonchannel] PASSED [ 33%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[bakemacaroon] PASSED [ 36%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[closeallchannels] PASSED [ 38%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[closechannel] PASSED [ 41%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[deletemacaroonid] PASSED [ 44%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[force_close] PASSED [ 47%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[macaroon_admin] PASSED [ 50%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[payinvoice] PASSED [ 52%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[payout_address_change] PASSED [ 55%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[restore_backup] PASSED [ 58%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[restore_channel_backups] PASSED [ 61%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[restorechanbackup] PASSED [ 63%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[seed_export] PASSED [ 66%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[sendcoins] PASSED [ 69%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[sendmany] PASSED [ 72%]
+tests/test_repair.py::test_deny_list_is_enforced_before_owner_approval[wallet_send] PASSED [ 75%]
+tests/test_repair.py::test_unknown_commands_fail_closed[shell] PASSED    [ 77%]
+tests/test_repair.py::test_unknown_commands_fail_closed[reconnect_peer --force] PASSED [ 80%]
+tests/test_repair.py::test_unknown_commands_fail_closed[/v1/peers] PASSED [ 83%]
+tests/test_repair.py::test_proposal_is_bound_to_card_and_has_no_user_supplied_command_arguments PASSED [ 86%]
+tests/test_repair.py::test_log_projection_keeps_only_known_labels PASSED [ 88%]
+tests/test_repair.py::test_lnd_endpoint_is_loopback_https[https://mainnet.invalid:8080] PASSED [ 91%]
+tests/test_repair.py::test_lnd_endpoint_is_loopback_https[https://127.0.0.1:8080/v1] PASSED [ 94%]
+tests/test_repair.py::test_lnd_endpoint_is_loopback_https[http://user:password@127.0.0.1:8080] PASSED [ 97%]
+tests/test_repair.py::test_peer_arguments_and_terms_are_constrained PASSED [100%]
+
+======================== 36 passed in 131.91s (0:02:11) ========================
+
+Regtest-only suite · started 2026-12-11 00:57:23 +0900
+NRK_TEST_CROSS_UID=1 uv run --locked pytest -q -m e2e --log-disable=httpx -o log_cli=true
+
+tests/test_regtest.py::test_repair_and_pay
+-------------------------------- live log setup --------------------------------
+INFO     nrk.e2e:test_regtest.py:61 core Bitcoin Core daemon version v32.1 bitcoind | lnd lnd version 0.21.8-beta commit=v0.21.8-beta
+INFO     nrk.e2e:test_regtest.py:173 funded channel active on disposable loopback regtest
+-------------------------------- live log call ---------------------------------
+INFO     nrk.e2e:repair.py:206 네트워크 꺼짐 → 켜짐 (setnetworkactive true). 원래 상태로 끌 수 있습니다.
+INFO     nrk.e2e:test_regtest.py:223 Core read-only RPC refused write; dry run preserved fault; Core network restored
+INFO     nrk.e2e:test_regtest.py:234 known disconnected peer reconnected after backup
+INFO     nrk.e2e:test_regtest.py:280 case card redacted; LND denied three private reads and three writes
+INFO     nrk.e2e:test_regtest.py:203 합의 조건: 지정 채널이 양쪽에서 활성이고 동기화되면 1000사토시를 지급합니다.
+INFO     nrk.e2e:test_regtest.py:203 삯이 잠겼습니다. 노드 상태를 확인합니다.
+INFO     nrk.e2e:test_regtest.py:212 helper could not settle the accepted invoice with the hash alone
+INFO     nrk.e2e:test_regtest.py:203 조건을 확인해 삯을 지급했습니다.
+INFO     nrk.e2e:test_regtest.py:289 LND rejected the revoked grant
+INFO     nrk.e2e:test_regtest.py:307 LND rejected the expired grant
+INFO     nrk.e2e:test_regtest.py:203 합의 조건: 지정 채널이 양쪽에서 활성이고 동기화되면 1000사토시를 지급합니다.
+INFO     nrk.e2e:test_regtest.py:203 삯이 잠겼습니다. 노드 상태를 확인합니다.
+INFO     nrk.e2e:test_regtest.py:212 helper could not settle the accepted invoice with the hash alone
+INFO     nrk.e2e:test_regtest.py:203 조건이 충족되지 않아 잠긴 삯을 취소했습니다.
+PASSED                                                                   [ 33%]
+------------------------------ live log teardown -------------------------------
+INFO     nrk.e2e:test_regtest.py:185 owned processes stopped (3)
+
+tests/test_regtest.py::test_executor_gateway_processes
+-------------------------------- live log setup --------------------------------
+INFO     nrk.e2e:test_regtest.py:61 core Bitcoin Core daemon version v32.1 bitcoind | lnd lnd version 0.21.8-beta commit=v0.21.8-beta
+INFO     nrk.e2e:test_regtest.py:173 funded channel active on disposable loopback regtest
+-------------------------------- live log call ---------------------------------
+INFO     nrk.e2e:test_regtest.py:371 stock LND admin and group/other-readable executor credentials rejected
+INFO     nrk.e2e:test_regtest.py:394 separate non-privileged UID denied both executor credentials
+INFO     nrk.e2e:test_regtest.py:520 gateway redaction, private approval, reconnect, Core whitelist and revocation verified
+PASSED                                                                   [ 66%]
+------------------------------ live log teardown -------------------------------
+INFO     nrk.e2e:test_regtest.py:185 owned processes stopped (3)
+
+tests/test_regtest.py::test_signed_hold_local_receiver_cancellation_after_payer_exit
+-------------------------------- live log setup --------------------------------
+INFO     nrk.e2e:test_regtest.py:61 core Bitcoin Core daemon version v32.1 bitcoind | lnd lnd version 0.21.8-beta commit=v0.21.8-beta
+INFO     nrk.e2e:test_regtest.py:173 funded channel active on disposable loopback regtest
+-------------------------------- live log call ---------------------------------
+INFO     nrk.e2e:test_regtest.py:580 dual-signed terms verified; local receiver canceled after payer exit using the retained test journal key
+PASSED                                                                   [100%]
+------------------------------ live log teardown -------------------------------
+INFO     nrk.e2e:test_regtest.py:185 owned processes stopped (3)
+
+
+================= 3 passed, 33 deselected in 115.39s (0:01:55) =================
+
+Prior manual check (2026-12-11, earlier M2 run)
+A separate non-privileged UID was denied read access to the executor macaroon,
+the disposable LND admin macaroon and the disposable Core cookie.

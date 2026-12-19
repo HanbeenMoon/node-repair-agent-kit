@@ -1,0 +1,3 @@
+[mcp_servers.nrk]
+command = "nrk-mcp"
+env_vars = ["NRK_CONFIG"]

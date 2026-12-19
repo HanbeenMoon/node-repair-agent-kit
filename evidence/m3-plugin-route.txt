@@ -1,0 +1,61 @@
+M3 plugin route · Linux (WSL2) · 2026-12-19 (KST)
+Disposable loopback regtest (Bitcoin Core 32.1, LND 0.21.8-beta), demo lab with three LND nodes:
+shop = owner node behind the executor, customer = channel counterparty run by the helper.
+The executor used a macaroon baked from EXECUTOR_PERMISSIONS (repair grants + PAYER_PERMISSIONS),
+never the LND admin macaroon. The helper used its own node only: a macaroon limited to the four
+hold-invoice calls (RECEIVER_PERMISSIONS) and a GetInfo-only macaroon for the regtest guard.
+The agent spoke to the executor only through the MCP tool functions over the real agent socket;
+the helper only through `nrk helper` subprocesses against the case gateway over HTTP.
+No token, preimage or macaroon value is logged.
+
+Paid route (test_paid_help_repairs_then_pays_over_the_same_channel_on_regtest):
+  agent request_help(1000 sat, 5 min) -> owner decide (share) -> helper terms, propose
+  update_peer_address with the moved counterparty's new host:port, invoice on its own node ->
+  approval refused while no invoice was attached -> owner decide(True) -> baseline, one
+  ConnectPeer, re-read until the channel is active, hold 1000 sat over that repaired channel,
+  owner check, release -> helper settle -> paid. Case macaroon revoked (LND refused it), /result
+  still answered the same token.
+Failure twin (test_paid_help_wrong_address_moves_no_money_on_regtest):
+  same route with another node's host:port -> unresolved, nothing sent (no payment for the
+  hash), owner funds and helper channel balance unchanged, helper invoice CANCELED, registered
+  address unchanged.
+
+Run · started 2026-12-19 14:01:35 +0900 · branch issue-10-a1 at 4fad981 (plus docs)
+uv run pytest -q -m e2e tests/test_plugin_route.py --log-disable=httpx -o log_cli=true --log-cli-level=INFO
+
+
+tests/test_plugin_route.py::test_agent_route_restores_core_network_on_regtest
+-------------------------------- live log call ---------------------------------
+INFO     nrk.e2e:lab.py:54 core Bitcoin Core daemon version v32.1 bitcoind | lnd lnd version 0.21.8-beta commit=v0.21.8-beta
+INFO     nrk.e2e:lab.py:220 funded channel active on disposable loopback regtest
+INFO     nrk.e2e:lab.py:264 owned processes stopped (5)
+PASSED                                                                   [ 25%]
+tests/test_plugin_route.py::test_helper_updates_peer_address_through_gateway_on_regtest
+-------------------------------- live log call ---------------------------------
+INFO     nrk.e2e:lab.py:54 core Bitcoin Core daemon version v32.1 bitcoind | lnd lnd version 0.21.8-beta commit=v0.21.8-beta
+INFO     nrk.e2e:lab.py:220 funded channel active on disposable loopback regtest
+INFO     nrk.e2e:lab.py:264 owned processes stopped (5)
+PASSED                                                                   [ 50%]
+tests/test_plugin_route.py::test_paid_help_wrong_address_moves_no_money_on_regtest
+-------------------------------- live log setup --------------------------------
+INFO     nrk.e2e:lab.py:54 core Bitcoin Core daemon version v32.1 bitcoind | lnd lnd version 0.21.8-beta commit=v0.21.8-beta
+INFO     nrk.e2e:lab.py:220 funded channel active on disposable loopback regtest
+-------------------------------- live log call ---------------------------------
+INFO     nrk.e2e:test_plugin_route.py:634 helper terms: sats=1000 verify_seconds=10 criterion=owner-view-active-synced-preserve-channels-and-balance-v1
+INFO     nrk.e2e:test_plugin_route.py:646 helper invoice on its own node attached: {'접수': True, 'sats': 1000}
+INFO     nrk.e2e:test_plugin_route.py:674 wrong address: step=unresolved payout={'status': 'cancelled', 'amount_sat': 1000} helper={'정산': 'cancelled', '인보이스': 'CANCELED'}
+INFO     nrk.e2e:test_plugin_route.py:690 wrong address result for helper: step=unresolved payout={'status': 'cancelled', 'amount_sat': 1000} access_closed=True
+PASSED                                                                   [ 75%]
+tests/test_plugin_route.py::test_paid_help_repairs_then_pays_over_the_same_channel_on_regtest
+-------------------------------- live log call ---------------------------------
+INFO     nrk.e2e:test_plugin_route.py:634 helper terms: sats=1000 verify_seconds=10 criterion=owner-view-active-synced-preserve-channels-and-balance-v1
+INFO     nrk.e2e:test_plugin_route.py:646 helper invoice on its own node attached: {'접수': True, 'sats': 1000}
+INFO     nrk.e2e:test_plugin_route.py:710 right address: step=paid payout={'status': 'paid', 'amount_sat': 1000} helper={'정산': 'released', '인보이스': 'SETTLED'}
+INFO     nrk.e2e:test_plugin_route.py:743 helper result: step=paid payout={'status': 'paid', 'amount_sat': 1000} access_closed=True checks=[('상대 연결', '끊김', '연결됨', True), ('같은 채널 활성 (내 노드)', '0/1', '1/1', True), ('등록 주소', '기존 주소', '새 주소로 갱신', True)]
+INFO     nrk.e2e:test_plugin_route.py:747 owner payment: status=SUCCEEDED value_sat=1000 fee_sat=0 htlcs=1
+PASSED                                                                   [100%]
+------------------------------ live log teardown -------------------------------
+INFO     nrk.e2e:lab.py:264 owned processes stopped (5)
+
+
+====================== 4 passed, 15 deselected in 50.34s =======================

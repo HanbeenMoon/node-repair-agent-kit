@@ -1,0 +1,1 @@
+{"name":"node-repair-kit","version":"0.1.0","mcpServers":{"nrk":{"command":"nrk-mcp","args":[],"env":{"NRK_CONFIG":"${NRK_CONFIG}"}}}}
